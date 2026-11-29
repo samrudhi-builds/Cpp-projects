@@ -1,0 +1,28 @@
+name: Test C++ exercises
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test with ${{ matrix.compiler }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Compile and test all three programs
+        env:
+          CXX: ${{ matrix.compiler }}
+        run: python3 tests/test_programs.py
