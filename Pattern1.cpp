@@ -1,18 +1,25 @@
-#include <bits/stdc++.h>
-using namespace std;
+#include <iostream>
+#include <sstream>
+#include <string>
 
 int main() {
-    int n;
-    cin >> n;
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n - i - 1; j++) { // Print leading spaces
-            cout << " ";
-        }
-        for (int j = 0; j <= i; j++) { // Print hash characters
-            cout << "#";
-        }
-        cout << endl;  // Move to the next line after printing each row
+    std::string line;
+    std::getline(std::cin, line);
+    std::istringstream input(line);
+    int height = 0;
+    char extra;
+    if (!(input >> height) || (input >> extra) || height < 0 || height > 100) {
+        std::cerr << "Enter an integer from 0 to 100.\n";
+        return 1;
     }
-    
-    return 0;
+
+    for (int row = 1; row <= height; ++row) {
+        for (int column = row; column < height; ++column) {
+            std::cout << ' ';
+        }
+        for (int column = 0; column < row; ++column) {
+            std::cout << '#';
+        }
+        std::cout << '\n';
+    }
 }

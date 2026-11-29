@@ -1,0 +1,11 @@
+/build/
+/Pattern1
+/Sumofdigits
+/TemperatureConverter
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+*.dSYM/
+__pycache__/
