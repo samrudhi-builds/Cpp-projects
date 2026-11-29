@@ -52,4 +52,6 @@ CXX=clang++ python3 tests/test_programs.py
 
 ## License
 
-[MIT](LICENSE)
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+Copyright (c) 2024 Samrudhi B
