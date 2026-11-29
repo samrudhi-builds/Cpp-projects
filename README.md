@@ -52,4 +52,4 @@ CXX=clang++ python3 tests/test_programs.py
 
 ## License
 
-Licensing is unspecified.
+[MIT](LICENSE)
